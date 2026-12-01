@@ -126,8 +126,15 @@ def main() -> None:
     args = ap.parse_args()
 
     RESULTS.mkdir(exist_ok=True)
-    out = {}
+    combined_path = RESULTS / "baseline.json"
+    existing = {}
+    if combined_path.exists():
+        try:
+            existing = json.loads(combined_path.read_text())
+        except Exception:
+            existing = {}
 
+    out = {}
     if args.protocol in ("within", "both"):
         print("=== A-1: within-subject CSP+LDA and bandpower+LDA ===")
         rows = within_subject()
@@ -148,8 +155,11 @@ def main() -> None:
         print(f"\nCSP+LDA LOSO:       {np.mean(acc):.4f} ± {np.std(acc):.4f}")
         print(f"bandpower+LDA LOSO: {np.mean(bp):.4f} ± {np.std(bp):.4f}")
 
-    (RESULTS / "baseline.json").write_text(json.dumps(out, indent=2))
-    print(f"\nwrote {RESULTS / 'baseline.json'}")
+    # Merge with whatever the other protocol already wrote, so a single-protocol
+    # run never clobbers the other protocol's results.
+    merged = {**existing, **out}
+    combined_path.write_text(json.dumps(merged, indent=2))
+    print(f"\nwrote {combined_path} (protocols: {sorted(merged)})")
 
 
 if __name__ == "__main__":

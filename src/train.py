@@ -239,8 +239,16 @@ def main() -> None:
         print(f"\nEEGNet LOSO: {np.mean(acc):.4f} ± {np.std(acc):.4f} "
               f"(kappa {np.mean(kap):.3f})")
 
-    (RESULTS / "eegnet.json").write_text(json.dumps(out, indent=2))
-    print(f"\nwrote {RESULTS / 'eegnet.json'}")
+    out_path = RESULTS / "eegnet.json"
+    existing = {}
+    if out_path.exists():
+        try:
+            existing = json.loads(out_path.read_text())
+        except Exception:
+            existing = {}
+    merged = {**existing, **out}
+    out_path.write_text(json.dumps(merged, indent=2))
+    print(f"\nwrote {out_path} (protocols: {sorted(merged)})")
 
 
 if __name__ == "__main__":
