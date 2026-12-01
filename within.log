@@ -1,0 +1,17 @@
+EEGNet parameters: 3444
+config: epochs=80 batch=32 lr=0.001 seed=20261201
+
+=== A-2: within-subject EEGNet ===
+subject 1: EEGNet acc 0.670 (kappa 0.560) [130s]
+subject 2: EEGNet acc 0.465 (kappa 0.287) [134s]
+subject 3: EEGNet acc 0.802 (kappa 0.736) [132s]
+subject 4: EEGNet acc 0.524 (kappa 0.366) [24s]
+subject 5: EEGNet acc 0.302 (kappa 0.069) [10s]
+subject 6: EEGNet acc 0.420 (kappa 0.227) [15s]
+subject 7: EEGNet acc 0.615 (kappa 0.486) [23s]
+subject 8: EEGNet acc 0.715 (kappa 0.620) [18s]
+subject 9: EEGNet acc 0.760 (kappa 0.681) [27s]
+
+EEGNet within-subject: 0.5860 ± 0.1592 (kappa 0.448)
+
+wrote /home/yuv/dev/portfolio/repos/eeg-motor-imagery/results/eegnet.json

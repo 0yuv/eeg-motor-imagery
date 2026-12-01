@@ -1,0 +1,55 @@
+# EEG motor imagery decoding
+
+Decoding four-class motor imagery from EEG, with a classical CSP baseline and a
+compact EEGNet, evaluated both within-subject and across subjects.
+
+## Results
+
+BCI Competition IV, dataset 2a (9 subjects, 22 EEG channels, 4 classes, chance 25%).
+Mean accuracy ± std across the nine subjects:
+
+| Protocol | CSP+LDA | EEGNet |
+|---|---|---|
+| Within-subject (session 1 → session 2) | 0.563 ± 0.134 | 0.586 ± 0.159 |
+| **Leave-one-subject-out** | **0.391 ± 0.103** | **0.466 ± 0.150** |
+
+EEGNet beats the CSP+LDA baseline under both protocols, and by a wider margin
+cross-subject, which is the harder test. Cross-subject EEG is genuinely hard;
+subjects 2, 5, and 6 are near chance for both methods.
+
+## Reproduce
+
+The dataset is fetched from the official TU Graz distribution on first use
+(~700 MB), then processed locally. Raw data is not redistributed.
+
+```
+pip install -r requirements.txt
+python src/bciciv2a.py --subjects 1-9      # download + verify
+python src/baseline.py --protocol both     # CSP+LDA and bandpower+LDA
+python src/train.py --protocol both        # EEGNet within + LOSO
+```
+
+## Layout
+
+```
+src/bciciv2a.py  download and parse the .mat files into trials
+src/preprocess.py band-pass, artifact rejection, bandpower and CSP features
+src/eegnet.py    EEGNet from the paper, plain PyTorch
+src/baseline.py  CSP+LDA and bandpower+LDA baselines
+src/train.py     EEGNet training, within-subject and LOSO
+```
+
+## Design notes
+
+- EEGNet is written from scratch (~3.4k parameters) rather than pulled from a
+  library, so the structure is explicit.
+- Two protocols are kept strictly separate: a within-subject number is only ever
+  compared with another within-subject number, and LOSO with LOSO.
+- Band-pass 4–40 Hz for the net, 8–30 Hz for CSP. Decimated to 125 Hz after
+  filtering.
+- CSP math is unit-tested on a synthetic two-class toy problem before the real run.
+
+## Limits
+
+Research demonstration only. Not for clinical or medical use. One dataset, nine
+subjects, large per-subject variance.

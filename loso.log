@@ -1,0 +1,17 @@
+EEGNet parameters: 3444
+config: epochs=15 batch=32 lr=0.001 seed=20261201
+
+=== A-3: leave-one-subject-out EEGNet ===
+holdout 1: EEGNet acc 0.656 (kappa 0.542) [84s]
+holdout 2: EEGNet acc 0.271 (kappa 0.028) [83s]
+holdout 3: EEGNet acc 0.649 (kappa 0.532) [77s]
+holdout 4: EEGNet acc 0.431 (kappa 0.241) [61s]
+holdout 5: EEGNet acc 0.278 (kappa 0.037) [50s]
+holdout 6: EEGNet acc 0.285 (kappa 0.046) [53s]
+holdout 7: EEGNet acc 0.469 (kappa 0.292) [46s]
+holdout 8: EEGNet acc 0.583 (kappa 0.444) [42s]
+holdout 9: EEGNet acc 0.569 (kappa 0.426) [43s]
+
+EEGNet LOSO: 0.4657 ± 0.1498 (kappa 0.288)
+
+wrote /home/yuv/dev/portfolio/repos/eeg-motor-imagery/results/eegnet.json
