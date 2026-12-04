@@ -45,7 +45,7 @@ src/train.py     EEGNet training, within-subject and LOSO
   library, so the structure is explicit.
 - Two protocols are kept strictly separate: a within-subject number is only ever
   compared with another within-subject number, and LOSO with LOSO.
-- Band-pass 4–40 Hz for the net, 8–30 Hz for CSP. Decimated to 125 Hz after
+- Band-pass 4-40 Hz for the net, 8-30 Hz for CSP. Decimated to 125 Hz after
   filtering.
 - CSP math is unit-tested on a synthetic two-class toy problem before the real run.
 
@@ -55,6 +55,25 @@ EEGNet is Lawhern et al. (2018). CSP is a long-standing method, and LOSO is the
 standard cross-subject protocol in the EEG literature. The contribution here is a
 clean from-scratch implementation with both protocols kept separate and a matched
 CSP baseline; it does not propose a new model.
+
+## Why this matters, in plain terms
+
+A brain computer interface lets a person control a machine by imagining a movement.
+Sensors on the scalp pick up faint electrical activity, and software has to guess
+which movement was imagined, out of four options.
+
+The naive way to test such software is to train and test on the same person. That
+flatters the result badly. The real test is to train on a group of people and see
+whether it works on someone new, because that is what a real device faces.
+
+This project runs both tests, with a strong classical method as a fair comparison.
+When trained and tested on the same person, the neural network reaches about 59
+percent. On a completely new person it drops to about 47 percent, which is still
+well above the 25 percent you would get by guessing, and ahead of the classical
+method at 39 percent.
+
+What it does not do: it uses one dataset of nine people, the results vary a lot from
+person to person, and it is not a medical device.
 
 ## Limits
 
