@@ -49,6 +49,13 @@ src/train.py     EEGNet training, within-subject and LOSO
   filtering.
 - CSP math is unit-tested on a synthetic two-class toy problem before the real run.
 
+## Prior art and what is not new
+
+EEGNet is Lawhern et al. (2018). CSP is a long-standing method, and LOSO is the
+standard cross-subject protocol in the EEG literature. The contribution here is a
+clean from-scratch implementation with both protocols kept separate and a matched
+CSP baseline; it does not propose a new model.
+
 ## Limits
 
 Research demonstration only. Not for clinical or medical use. One dataset, nine
