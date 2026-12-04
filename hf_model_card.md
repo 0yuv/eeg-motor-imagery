@@ -55,5 +55,6 @@ Raw EEG is not redistributed here.
 
 ## Provenance
 
-Every number above came from a recorded run. The full record is in the project
-vault.
+Every number above came from a recorded run: fixed seeds, pinned environment,
+one-command reproduction. Training code and per-subject results:
+https://github.com/0yuv/eeg-motor-imagery
