@@ -1,16 +1,17 @@
 # EEG motor imagery decoding
 
 Decoding four-class motor imagery from EEG, with a from-scratch EEGNet and a
-compute-matched classical CSP baseline, evaluated both within-subject and across unseen
+classical CSP baseline on the same splits, evaluated both within-subject and across unseen
 subjects.
 
 A brain-computer interface lets a person control a machine by imagining a movement.
 Software listens to faint scalp activity and guesses which of four movements was
 intended. The real test is not the same person: it is whether the decoder still works
-on someone new. Here the network reaches **58.6% within a subject** and **46.6% on an
+on someone new. Here the network reaches **58.6% within a subject** and **45.7% on an
 unseen subject**, ahead of the classical method at **39.1%**.
 
-46.6% leave-one-subject-out against 39.1% for a matched CSP baseline, a 7.5-point gain on subjects the model never saw.
+45.7% leave-one-subject-out against 39.1% for a matched CSP baseline, a 6.6-point
+gain on subjects the model never saw.
 
 ## Results
 
@@ -20,11 +21,19 @@ Mean accuracy ± std across the nine subjects:
 | Protocol | CSP+LDA | EEGNet |
 |---|---|---|
 | Within-subject (session 1 → session 2) | 0.563 ± 0.134 | 0.586 ± 0.159 |
-| **Leave-one-subject-out** | **0.391 ± 0.103** | **0.466 ± 0.150** |
+| **Leave-one-subject-out** | **0.391 ± 0.103** | **0.457 ± 0.146** |
 
 EEGNet beats the CSP+LDA baseline under both protocols, and by a wider margin
-cross-subject, which is the harder test. Cross-subject EEG is genuinely hard;
+cross-subject, which is the harder test. Cross-subject EEG is hard;
 subjects 2, 5, and 6 are near chance for both methods.
+
+**Budget note.** The cross-subject number is the full-budget run: 100 epochs, early
+stopping on a held-out slice of the training subjects, patience 15. An earlier run at
+15 epochs scored 0.466, slightly higher than the full run's 0.457. More training did
+not help the cross-subject case, which is an overfitting signal rather than a tuning
+win. Both are reported so the number is not a cherry-pick. The within-subject figure
+uses an 80-epoch budget. Every EEGNet number is compared only against a CSP number on
+the same split.
 
 ## Reproduce
 
@@ -62,7 +71,8 @@ src/train.py     EEGNet training, within-subject and LOSO
 
 EEGNet: Lawhern et al. 2018. CSP is long-standing, and LOSO is the standard
 cross-subject protocol in the EEG literature. The contribution is a clean from-scratch
-implementation with both protocols kept separate and a compute-matched CSP baseline.
+implementation with both protocols kept separate and each compared against a CSP baseline
+on the same split and budget.
 
 ## Generalizing to a new person
 
@@ -74,7 +84,7 @@ The naive test trains and tests on the same person, which flatters the result ba
 real test trains on a group and asks whether it works on someone new, because that is
 what a device faces. This project runs both, against a strong classical method. Within a
 subject the network reaches about **58.6%**; on a completely new subject it holds
-**46.6%**, well above the 25% guessing floor and ahead of the classical method at
+**45.7%**, well above the 25% guessing floor and ahead of the classical method at
 **39.1%**.
 
 ## Scope
