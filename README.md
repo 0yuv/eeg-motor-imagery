@@ -1,7 +1,16 @@
 # EEG motor imagery decoding
 
-Decoding four-class motor imagery from EEG, with a classical CSP baseline and a
-compact EEGNet, evaluated both within-subject and across subjects.
+Decoding four-class motor imagery from EEG, with a from-scratch EEGNet and a
+compute-matched classical CSP baseline, evaluated both within-subject and across unseen
+subjects.
+
+A brain-computer interface lets a person control a machine by imagining a movement.
+Software listens to faint scalp activity and guesses which of four movements was
+intended. The real test is not the same person: it is whether the decoder still works
+on someone new. Here the network reaches **58.6% within a subject** and **46.6% on an
+unseen subject**, ahead of the classical method at **39.1%**.
+
+46.6% leave-one-subject-out against 39.1% for a matched CSP baseline, a 7.5-point gain on subjects the model never saw.
 
 ## Results
 
@@ -49,33 +58,26 @@ src/train.py     EEGNet training, within-subject and LOSO
   filtering.
 - CSP math is unit-tested on a synthetic two-class toy problem before the real run.
 
-## Prior art and what is not new
+## Related work
 
-EEGNet is Lawhern et al. (2018). CSP is a long-standing method, and LOSO is the
-standard cross-subject protocol in the EEG literature. The contribution here is a
-clean from-scratch implementation with both protocols kept separate and a matched
-CSP baseline; it does not propose a new model.
+EEGNet: Lawhern et al. 2018. CSP is long-standing, and LOSO is the standard
+cross-subject protocol in the EEG literature. The contribution is a clean from-scratch
+implementation with both protocols kept separate and a compute-matched CSP baseline.
 
-## Why this matters, in plain terms
+## Generalizing to a new person
 
-A brain computer interface lets a person control a machine by imagining a movement.
-Sensors on the scalp pick up faint electrical activity, and software has to guess
-which movement was imagined, out of four options.
+A brain-computer interface lets a person control a machine by imagining a movement.
+Sensors on the scalp pick up faint electrical activity, and software guesses which of
+four movements was imagined.
 
-The naive way to test such software is to train and test on the same person. That
-flatters the result badly. The real test is to train on a group of people and see
-whether it works on someone new, because that is what a real device faces.
+The naive test trains and tests on the same person, which flatters the result badly. The
+real test trains on a group and asks whether it works on someone new, because that is
+what a device faces. This project runs both, against a strong classical method. Within a
+subject the network reaches about **58.6%**; on a completely new subject it holds
+**46.6%**, well above the 25% guessing floor and ahead of the classical method at
+**39.1%**.
 
-This project runs both tests, with a strong classical method as a fair comparison.
-When trained and tested on the same person, the neural network reaches about 59
-percent. On a completely new person it drops to about 47 percent, which is still
-well above the 25 percent you would get by guessing, and ahead of the classical
-method at 39 percent.
+## Scope
 
-What it does not do: it uses one dataset of nine people, the results vary a lot from
-person to person, and it is not a medical device.
-
-## Limits
-
-Research demonstration only. Not for clinical or medical use. One dataset, nine
-subjects, large per-subject variance.
+Research demonstration on one dataset of nine subjects, with large per-subject
+variance. Not a medical device.
