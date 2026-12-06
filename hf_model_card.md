@@ -23,11 +23,19 @@ tongue), chance level 25%. Mean accuracy ± std across subjects:
 | Protocol | CSP+LDA baseline | EEGNet (this model) |
 |---|---|---|
 | Within-subject (session 1 → session 2) | 0.563 ± 0.134 | 0.586 ± 0.159 |
-| Leave-one-subject-out | 0.391 ± 0.103 | **0.466 ± 0.150** |
+| Leave-one-subject-out | 0.391 ± 0.103 | **0.457 ± 0.146** |
 
 The model beats the classical CSP+LDA baseline under both protocols, and by a
 wider margin cross-subject, which is the harder test. Subjects 2, 5, and 6 are
 near chance for both methods; cross-subject EEG transfers poorly in general.
+
+**Budget note.** The cross-subject number is the full-budget run: 100 epochs,
+early stopping on a held-out slice of the training subjects, patience 15. An
+earlier run at 15 epochs scored 0.466, slightly higher than the full run's 0.457.
+More training did not help the cross-subject case, which points to overfitting
+rather than under-training. Both runs are reported so the headline is not a
+cherry-pick. The within-subject figure uses an 80-epoch budget, and every EEGNet
+number is compared only against a CSP number on the same split.
 
 ## Architecture
 
@@ -36,7 +44,7 @@ EEGNet from Lawhern et al. (2018), written from scratch in plain PyTorch. About
 
 ## Preprocessing
 
-- Band-pass 4–40 Hz (zero-phase Butterworth).
+- Band-pass 4 to 40 Hz (zero-phase Butterworth).
 - Decimated to 125 Hz.
 - Per-channel z-scoring using training-set statistics only.
 - Epoch window: cue + 2.0 s to cue + 6.0 s.
@@ -49,8 +57,8 @@ Raw EEG is not redistributed here.
 ## Limits
 
 - One dataset, nine subjects, large per-subject variance.
-- Reduced training budget (early stopping, 15 epochs for LOSO) may under-train;
-  a longer run could improve within-subject accuracy.
+- Cross-subject accuracy is modest (45.7%), and more training did not improve it;
+  the bottleneck is transfer across subjects, not compute.
 - Research only. Not a medical device, not a diagnostic tool.
 
 ## Provenance
@@ -58,3 +66,11 @@ Raw EEG is not redistributed here.
 Every number above came from a recorded run: fixed seeds, pinned environment,
 one-command reproduction. Training code and per-subject results:
 https://github.com/0yuv/eeg-motor-imagery
+
+## Changelog
+
+- v0.3.0: full-budget leave-one-subject-out re-run (100 epochs); results and limits
+  updated to the full-budget figures.
+- v0.2.0: preprocessing, CSP, and EEGNet test suite added; within-subject baseline
+  reproduced exactly.
+- v0.1.0: initial within-subject and leave-one-subject-out results.
