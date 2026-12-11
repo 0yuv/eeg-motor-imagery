@@ -1,9 +1,13 @@
 PY ?= python3
 
-.PHONY: data baseline within loso train test clean
+.PHONY: data data-eeg baseline within loso cross train test clean
 
 data:
 	$(PY) src/bciciv2a.py --subjects 1-9
+
+# Second corpus (PhysioNet eegbci), open access.
+data-eeg:
+	$(PY) src/eegbci.py --subjects 1-10
 
 baseline:
 	$(PY) src/baseline.py --protocol both
@@ -16,6 +20,10 @@ loso:
 
 train:
 	$(PY) src/train.py --protocol both
+
+# Train on 2a, test on eegbci (left/right pair), with the classical reference.
+cross:
+	$(PY) src/cross_corpus.py --subjects 1-10
 
 test:
 	$(PY) -m pytest tests/ -q

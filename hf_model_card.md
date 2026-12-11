@@ -52,13 +52,17 @@ EEGNet from Lawhern et al. (2018), written from scratch in plain PyTorch. About
 ## Data
 
 BCI Competition IV, dataset 2a, from the official TU Graz / BBCI distribution.
-Raw EEG is not redistributed here.
+Raw EEG is not redistributed here. A second open corpus, PhysioNet EEG Motor
+Movement/Imagery (eegbci), is used for a cross-corpus transfer check only.
 
 ## Limits
 
 - One dataset, nine subjects, large per-subject variance.
 - Cross-subject accuracy is modest (45.7%), and more training did not improve it;
   the bottleneck is transfer across subjects, not compute.
+- Cross-corpus transfer is near chance: trained on 2a, the binary left/right decoder
+  scores 0.530 ± 0.091 on eegbci against 0.513 for CSP+LDA (in-corpus control 0.764 /
+  0.653). The within-2a results do not imply portability to another lab.
 - Research only. Not a medical device, not a diagnostic tool.
 
 ## Provenance
@@ -68,6 +72,9 @@ one-command reproduction. Training code and per-subject results:
 https://github.com/0yuv/eeg-motor-imagery
 
 ## Changelog
+
+- 2026-12-11: cross-corpus check on PhysioNet eegbci added (negative result, 0.530 vs
+  0.513).
 
 - v0.3.0: full-budget leave-one-subject-out re-run (100 epochs); results and limits
   updated to the full-budget figures.
